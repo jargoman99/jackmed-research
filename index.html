@@ -1,0 +1,569 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Medical doctor and developing public health researcher with interests in epidemiology, disease surveillance, health data analysis and disease modelling.">
+  <meta name="theme-color" content="#10243a">
+  <title>Medical & Epidemiology Research Portfolio</title>
+
+  <style>
+    :root {
+      --navy: #10243a;
+      --navy-light: #1b3853;
+      --teal: #20a69a;
+      --ink: #243448;
+      --muted: #64748b;
+      --paper: #ffffff;
+      --background: #f3f6f9;
+      --line: #e3eaf0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--background);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1080px, 90%);
+      margin: auto;
+    }
+
+    header {
+      background: var(--navy);
+      color: white;
+      padding: 19px 0;
+    }
+
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: .5px;
+    }
+
+    .brand span { color: #50c9bc; }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 13px;
+    }
+
+    nav a:hover { color: #50c9bc; }
+
+    .hero {
+      background: linear-gradient(125deg, #10243a, #1b405b);
+      color: white;
+      padding: 95px 0 90px;
+    }
+
+    .hero-content { max-width: 780px; }
+
+    .eyebrow {
+      color: #65d5c7;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 17px;
+    }
+
+    h1 {
+      font-size: clamp(34px, 6vw, 56px);
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      color: #d4e0e9;
+      font-size: 17px;
+      max-width: 700px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 13px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 5px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .primary {
+      background: var(--teal);
+      color: white;
+    }
+
+    .secondary {
+      border: 1px solid #9aafbf;
+      color: white;
+    }
+
+    section { padding: 65px 0; }
+
+    .section-heading {
+      margin-bottom: 30px;
+    }
+
+    .section-heading small {
+      color: var(--teal);
+      text-transform: uppercase;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+    }
+
+    h2 {
+      color: var(--navy);
+      font-size: 29px;
+      margin-top: 5px;
+    }
+
+    .intro {
+      max-width: 850px;
+      color: #536477;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--paper);
+      padding: 25px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+    }
+
+    .card h3 {
+      color: var(--navy);
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .card p, .card li {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .card ul {
+      padding-left: 19px;
+      margin-top: 10px;
+    }
+
+    .timeline {
+      border-left: 2px solid #b5ddd8;
+      padding-left: 25px;
+      margin-left: 7px;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 30px;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -32px;
+      top: 8px;
+      width: 11px;
+      height: 11px;
+      background: var(--teal);
+      border-radius: 50%;
+    }
+
+    .date {
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill {
+      background: #e5f4f2;
+      color: #176f69;
+      padding: 8px 13px;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .research-card {
+      border-top: 3px solid var(--teal);
+    }
+
+    .research-status {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 11px;
+      font-weight: bold;
+      color: #176f69;
+      background: #e5f4f2;
+      padding: 4px 9px;
+      border-radius: 4px;
+    }
+
+    .contact {
+      background: var(--navy);
+      color: white;
+      text-align: center;
+    }
+
+    .contact h2 { color: white; }
+
+    .contact p {
+      color: #d1dce6;
+      max-width: 650px;
+      margin: 15px auto 25px;
+    }
+
+    footer {
+      background: #0b1a2a;
+      color: #9aabba;
+      padding: 22px 0;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    @media (max-width: 650px) {
+      .grid { grid-template-columns: 1fr; }
+      .hero { padding: 65px 0; }
+      nav { gap: 12px; }
+      nav a { font-size: 12px; }
+      section { padding: 48px 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container navigation">
+    <div class="brand">JACKMED<span>.</span> RESEARCH</div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#research">Research</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="container hero-content">
+      <div class="eyebrow">Medicine · Epidemiology · Health Data Science</div>
+      <h1>Medical Practice Meets Public Health Research.</h1>
+      <p>
+        Medical doctor with a growing focus on epidemiology, public health
+        research, disease surveillance and data-driven healthcare improvement.
+        Interested in translating health data into meaningful evidence for
+        better population health outcomes.
+      </p>
+      <div class="hero-buttons">
+        <a href="#about" class="button primary">Explore My Profile</a>
+        <a href="#contact" class="button secondary">Research Collaboration</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="section-heading">
+        <small>Professional Profile</small>
+        <h2>About Me</h2>
+      </div>
+      <p class="intro">
+        I am a medical doctor with professional experience in clinical
+        medicine, community health and epidemiology. My work and interests
+        increasingly centre on disease surveillance, epidemiological
+        investigation, research methodology and the application of data
+        to public health decision-making.
+        <br><br>
+        I am particularly interested in disease modelling, preventive
+        medicine, biostatistics, digital health, medical artificial
+        intelligence and healthy ageing. I am committed to continuous
+        learning, research collaboration and evidence-based interventions
+        that improve health outcomes.
+      </p>
+    </div>
+  </section>
+
+  <section id="education" style="background:#fff;">
+    <div class="container">
+      <div class="section-heading">
+        <small>Academic Background</small>
+        <h2>Education & Professional Development</h2>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <h3>Bachelor of Medicine and Bachelor of Surgery (MBBS)</h3>
+          <p>Igbinedion University, Okada, Edo State, Nigeria</p>
+          <p>September 2009 – March 2018</p>
+        </article>
+        <article class="card">
+          <h3>Postgraduate Medical Training</h3>
+          <p>National Postgraduate Medical College of Nigeria</p>
+          <p>Primary examinations passed.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="container">
+      <div class="section-heading">
+        <small>Professional Journey</small>
+        <h2>Work Experience</h2>
+      </div>
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div class="date">March 2026 – Present</div>
+          <h3>Registrar, Department of Community Medicine and Epidemiology</h3>
+          <p>Federal Medical Centre, Umuahia, Abia State, Nigeria</p>
+          <ul>
+            <li>Participation in public health and epidemiological activities.</li>
+            <li>Involvement in outbreak investigations and disease surveillance.</li>
+            <li>Data collection, analysis and interpretation.</li>
+            <li>Hospital dataset analysis using Microsoft Excel.</li>
+            <li>Research activities and manuscript preparation.</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <div class="date">March 2025 – February 2026</div>
+          <h3>Registrar, Department of Community Health and Epidemiology</h3>
+          <p>University of Ilorin Teaching Hospital, Kwara State, Nigeria</p>
+          <ul>
+            <li>Participation in community health and epidemiology activities.</li>
+            <li>Analysis and presentation of hospital morbidity and patient trends.</li>
+            <li>Public health research and departmental academic presentations.</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <div class="date">2022 – May 2023</div>
+          <h3>Camp Health Informatics Officer, National Youth Service Corps</h3>
+          <p>Saint Charles Hospital, Adoka, Nigeria</p>
+          <ul>
+            <li>Patient records management and data entry.</li>
+            <li>Health information reporting.</li>
+            <li>Participation in disease surveillance activities.</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <div class="date">December 2018 – December 2019</div>
+          <h3>Medical Practice</h3>
+          <p>Abia State Specialist Hospital and Diagnostic Centre, Nigeria</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="research" style="background:#fff;">
+    <div class="container">
+      <div class="section-heading">
+        <small>Academic Activities</small>
+        <h2>Research & Scholarly Interests</h2>
+      </div>
+      <div class="grid">
+        <article class="card research-card">
+          <h3>Undergraduate Research</h3>
+          <p>Research project examining the effects of tobacco exposure in laboratory rats.</p>
+          <span class="research-status">Completed academic project</span>
+        </article>
+        <article class="card research-card">
+          <h3>Infection Prevention and Control</h3>
+          <p>Developed a research concept on knowledge, attitudes and practices of healthcare workers regarding infection prevention and control protocols.</p>
+          <span class="research-status">Research concept · Not yet conducted</span>
+        </article>
+        <article class="card research-card">
+          <h3>Healthcare Waste Management</h3>
+          <p>Academic conference presentation on healthcare waste management.</p>
+          <span class="research-status">Conference presentation</span>
+        </article>
+        <article class="card research-card">
+          <h3>Hospital Data Analysis</h3>
+          <p>Analysis and presentation of hospital datasets, morbidity patterns and patient trends during departmental academic activities.</p>
+          <span class="research-status">Professional academic activity</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <div class="section-heading">
+        <small>Capabilities</small>
+        <h2>Skills & Technical Interests</h2>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <h3>Public Health & Epidemiology</h3>
+          <div class="skill-list">
+            <span class="skill">Disease Surveillance</span>
+            <span class="skill">Outbreak Investigation</span>
+            <span class="skill">IDSR</span>
+            <span class="skill">Epidemiological Analysis</span>
+            <span class="skill">Preventive Medicine</span>
+            <span class="skill">Infection Prevention & Control</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Research & Scientific Writing</h3>
+          <div class="skill-list">
+            <span class="skill">Literature Review</span>
+            <span class="skill">Research Methodology</span>
+            <span class="skill">Questionnaire Design</span>
+            <span class="skill">Data Collection</span>
+            <span class="skill">Statistical Analysis</span>
+            <span class="skill">Scientific Writing</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Data & Digital Tools</h3>
+          <div class="skill-list">
+            <span class="skill">Microsoft Excel</span>
+            <span class="skill">SPSS – Learning</span>
+            <span class="skill">R – Learning</span>
+            <span class="skill">SQL – Learning</span>
+            <span class="skill">Tableau – Learning</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Emerging Research Interests</h3>
+          <div class="skill-list">
+            <span class="skill">Disease Modelling</span>
+            <span class="skill">Biostatistics</span>
+            <span class="skill">Digital Health</span>
+            <span class="skill">Medical AI</span>
+            <span class="skill">Preventive Geriatrics</span>
+            <span class="skill">Public Health Nutrition</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications" style="background:#fff;">
+    <div class="container">
+      <div class="section-heading">
+        <small>Continuing Education</small>
+        <h2>Certifications & Memberships</h2>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <h3>Excel Fundamentals for Field Epidemiology</h3>
+          <p>Field Epidemiology in Action</p>
+        </article>
+        <article class="card">
+          <h3>Basics of Public Health Surveillance – Module 1</h3>
+          <p>Field Epidemiology in Action</p>
+        </article>
+        <article class="card">
+          <h3>Professional Membership</h3>
+          <p>Association of Public Health Physicians of Nigeria (APHPN).</p>
+        </article>
+        <article class="card">
+          <h3>Professional Learning Networks</h3>
+          <p>TEPHINET – Registered on the professional network.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="interests">
+    <div class="container">
+      <div class="section-heading">
+        <small>Future Direction</small>
+        <h2>Research Interests</h2>
+      </div>
+      <p class="intro">
+        Disease surveillance and epidemic intelligence · Infectious disease
+        epidemiology · Epidemiological modelling · Biostatistics and health
+        data analytics · Preventive medicine · Social epidemiology · Healthy
+        ageing and preventive geriatrics · Digital health and medical AI ·
+        Public health nutrition.
+      </p>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="section-heading">
+        <small>Connect & Collaborate</small>
+        <h2>Let's Advance Public Health Research.</h2>
+      </div>
+      <p>
+        Open to research collaboration, epidemiological projects,
+        academic opportunities and professional development.
+      </p>
+      <a class="button primary"
+         href="https://github.com/jargoman99">
+         Visit My GitHub Profile
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    Medical & Epidemiology Research Portfolio · JackMed Research
+    <br>
+    © <span id="year"></span> · All rights reserved.
+  </div>
+</footer>
+
+<script>
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+</script>
+
+</body>
+</html>
